@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELFRGANY | مونتير ومصمم جرافيك</title>
+<meta name="description" content="بورتفوليو مونتاج وجرافيك ديزاين">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#050505;--navy2:#101010;--blue:#b8a27a;--sky:#efe2c3;--white:#f6f4ef;--mut:#9b978f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--sky));z-index:100}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(184,162,122,.28),transparent 65%);transform:translate(-50%,-50%);z-index:0;left:50%;top:30%}
+nav{position:fixed;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;z-index:50;backdrop-filter:blur(14px);background:rgba(5,5,5,.55)}
+nav b{font-weight:800;font-size:1.05rem;letter-spacing:.35em}nav b i{color:var(--sky);font-style:normal}
+nav ul{display:flex;gap:28px;list-style:none;font-weight:600;color:var(--mut)}
+nav ul a:hover{color:#fff}
+section{position:relative;z-index:1;padding:110px 6vw}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 12s ease-in-out infinite}
+.b1{width:380px;height:380px;background:var(--blue);top:8%;left:-6%}
+.b2{width:300px;height:300px;background:var(--sky);bottom:6%;right:8%;animation-delay:-5s;opacity:.3}
+@keyframes float{50%{transform:translate(40px,-50px) scale(1.15)}}
+.tag{align-self:flex-start;display:inline-block;padding:6px 16px;border:1px solid rgba(239,226,195,.4);border-radius:99px;color:var(--sky);font-weight:600;margin-bottom:22px;font-size:.95rem}
+h1{font-size:clamp(2.6rem,8vw,6.2rem);font-weight:900;line-height:1.1}
+h1 span{background:linear-gradient(100deg,var(--blue),var(--sky),#fff,var(--blue));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.hero p{max-width:560px;color:var(--mut);font-size:1.2rem;margin:24px 0 36px;line-height:1.9}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:14px 32px;border-radius:99px;font-weight:800;transition:.3s;display:inline-block}
+.btn.p{background:linear-gradient(120deg,var(--blue),var(--sky));color:#1a1408;box-shadow:0 10px 40px -10px var(--blue)}
+.btn.p:hover{transform:translateY(-4px) scale(1.04)}
+.btn.g{border:1px solid rgba(255,255,255,.25)}.btn.g:hover{background:rgba(255,255,255,.1)}
+.rule{position:absolute;bottom:34px;inset-inline:6vw;height:2px;background:rgba(255,255,255,.1)}
+.rule::after{content:"";position:absolute;height:100%;width:80px;background:var(--sky);animation:run 4s linear infinite}
+@keyframes run{from{right:0}to{right:calc(100% - 80px)}}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;margin-bottom:12px}
+.sub{color:var(--mut);margin-bottom:44px;font-size:1.1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.stat{padding:30px;border-radius:22px;background:linear-gradient(160deg,var(--navy2),#0a0a0a);border:1px solid rgba(255,255,255,.07)}
+.stat b{font-size:2.8rem;font-weight:900;color:var(--sky);display:block}
+.stat span{color:var(--mut)}
+.tabs{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:700;padding:10px 26px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;cursor:pointer;transition:.3s}
+.tabs button.on,.tabs button:hover{background:var(--blue);border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;cursor:pointer;background:var(--navy2);border:1px solid rgba(255,255,255,.08);transition:transform .4s,box-shadow .4s}
+.card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 30px 60px -20px rgba(184,162,122,.6)}
+.card img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.card:hover img{transform:scale(1.1)}
+.ph{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#141414,#2b261c 60%,#8f7d5c);font-size:3rem}
+.card .th{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}.card.v .th img{object-fit:contain;position:relative;z-index:1}.card.v .th .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(22px) brightness(.8);z-index:0}.card.v .th .fg{position:relative;z-index:1;height:100%;aspect-ratio:9/16;margin:0 auto;overflow:hidden;background:#000}
+.card.v .th .fg img{width:100%;height:100%;object-fit:cover;object-position:center;position:static}
+.card .info{padding:14px 20px 18px;background:rgba(5,5,5,.95);flex:1}.card .info p{margin:6px 0 0;color:#aaa;font-size:.9rem;line-height:1.6}
+.card .info b{display:block;font-size:1.1rem}.card .info small{color:var(--sky)}
+.play{position:absolute;top:50%;left:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:rgba(184,162,122,.9);display:grid;place-items:center;transition:.3s}
+.card:hover .play{transform:scale(1.2)}
+.play::after{content:"";border-inline-start:18px solid #fff;border-block:11px solid transparent;margin-inline-start:-5px;transform:scaleX(-1)}
+.skills{display:flex;flex-wrap:wrap;gap:12px}
+.skills span{padding:12px 24px;border-radius:99px;background:var(--navy2);border:1px solid rgba(239,226,195,.25);font-weight:700}
+.contact{text-align:center}
+.contact h2{font-size:clamp(2.2rem,6vw,4.4rem)}
+.links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+.links a{display:inline-flex;align-items:center;gap:10px}
+.links svg{width:20px;height:20px;flex:none;fill:currentColor}
+footer{text-align:center;padding:30px;color:var(--mut);position:relative;z-index:1}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero .rv{animation:up 1s cubic-bezier(.2,.8,.2,1) both}.hero h1.rv{animation-delay:.3s}.hero p.rv{animation-delay:.5s}.hero .btns.rv{animation-delay:.7s}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+#lb{position:fixed;inset:0;background:#050505;display:none;place-items:center;z-index:200;padding:4vw}
+#lb.on{display:grid}
+#lb .box{width:min(1000px,100%)}
+#lb iframe,#lb img{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;object-fit:contain;background:#000}
+#lb video{display:block;margin:0 auto;max-width:100%;max-height:66vh;border-radius:14px;background:#000}
+#lb img{width:auto;max-width:100%;max-height:66vh;aspect-ratio:auto;display:block;margin:0 auto}
+#lb .cap{margin-top:14px;text-align:center;direction:rtl}#lb .yt{width:min(100%,calc(66vh*var(--arw)));aspect-ratio:var(--arw);margin:0 auto;background:#000;border-radius:14px;overflow:hidden}
+#lb .yt iframe{width:100%;height:100%;border:0;display:block;aspect-ratio:auto;border-radius:0}
+#lb .cap b{display:block;color:#fff;font-size:1.15rem}#lb .cap p{margin:6px 0 0;color:#e4e4e4;font-size:.95rem;line-height:1.7}#lb .box{max-height:100%;overflow:auto}
+#lb .x{position:absolute;top:20px;left:28px;font-size:2.4rem;cursor:pointer}
+@media(max-width:700px){nav ul{display:none}section{padding:90px 6vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="glow"></div>
+<nav><b style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="" style="height:46px">ELFRGANY</b><ul><li><a href="#work">أعمالي</a></li><li><a href="#contact">تواصل</a></li></ul></nav>
+
+<section class="hero">
+<div class="blob b1"></div><div class="blob b2"></div>
+<img class="rv herologo" src="logo.png" alt="ELFRGANY" style="height:120px;align-self:flex-start;margin-bottom:18px"><span class="tag rv">مونتاج • جرافيك ديزاين</span>
+<h1 class="rv">أصنع <span>الحركة</span><br>وأرسم <span>الفكرة</span></h1>
+<p class="rv">أنا عبدالرحمن الفرجاني، مونتير ومصمم جرافيك من طنطا. أحوّل أي فيديو أو فكرة إلى شغل يشدّ العين ويفضل في الذاكرة.</p>
+<div class="btns rv"><a class="btn p" href="#work">شوف أعمالي</a><a class="btn g" href="#contact">كلمني</a></div>
+<div class="rule"></div>
+</section>
+
+
+<section id="work">
+<h2 class="rv">أعمالي</h2><p class="sub rv">اختار القسم واضغط على أي عمل</p>
+<div class="tabs rv"><button class="on" data-f="all">الكل</button><button data-f="video">مونتاج</button><button data-f="design">جرافيك</button></div>
+<div class="grid" id="grid"></div>
+</section>
+
+
+<section class="contact" id="contact">
+<h2 class="rv">جاهز نبدأ شغل؟</h2><p class="sub rv">ابعتلي فكرتك ونطلّعها أحلى</p>
+<div class="links rv" id="links"></div>
+</section>
+<footer>© 2026 ELFRGANY</footer>
+<div id="lb"><span class="x">×</span><div class="box" id="lbc"></div></div>
+
+<script>
+/* ===== ضيف أعمالك هنا =====
+ type: "video" (youtube id) أو "design" (مسار الصورة) */
+/* ===== ضيف روابط التواصل هنا: سطر لكل رابط ===== */
+const LINKS=[
+ {k:"telegram",label:"تليجرام",url:"https://t.me/elfrgany33"},
+ {k:"whatsapp",label:"واتساب",url:"https://wa.me/elfrgany66"},
+ {k:"instagram",label:"إنستجرام",url:"https://www.instagram.com/elfrgany.design"},
+];
+const WORKS=[
+ {type:"video",title:"ريل ترويجي",desc:"برومو شرح مدرس — ريل عمودي، مونتاج بسيط.",cat:"مونتاج",mp4:"reel1.mp4",poster:"poster1c.jpg",ratio:"9/16"},
+ {type:"video",title:"فيديو درس — بناء الدولة المصرية",desc:"إعلان مدرس قصير — مونتاج بسيط.",cat:"مونتاج",mp4:"lesson1.mp4",poster:"poster2.jpg",ratio:"16/9"},
+ {type:"video",title:"برومو شرح مدرس — محمود حمدان",desc:"برومو شرح مدرس — مونتاج بسيط.",cat:"مونتاج",mp4:"lesson2.mp4",poster:"poster3.jpg",ratio:"16/9"},
+ {type:"video",title:"ريل ترويجي — حماده السعدني",desc:"برومو شرح مدرس — ريل عمودي، مونتاج بسيط.",cat:"مونتاج",mp4:"reel2.mp4",poster:"poster4.jpg",ratio:"9/16"},
+ {type:"video",title:"إعلان كورس — محمد عرفات",desc:"إعلان كورس قصير — مونتاج بسيط.",cat:"مونتاج",mp4:"course1.mp4",poster:"poster5.jpg",ratio:"1280/688"},
+ {type:"video",yt:"0GmDx_4ktAI",ar:1.7778,title:"ريل ترويجي — حماده السعدني",desc:"ريل ترويجي — مونتاج بسيط.",cat:"مونتاج"},
+ {type:"video",yt:"DY27F9sjy7I",ar:0.5625,title:"مقطع من الشرح — حماده السعدني",desc:"مقطع من الشرح — مونتاج بسيط.",cat:"مونتاج"},
+ {type:"video",yt:"MZvO6afWemg",ar:0.5625,title:"ريل كوميدي — حماده السعدني",desc:"ريل كوميدي — مونتاج بسيط.",cat:"مونتاج"},
+ {type:"video",yt:"CL9k6c24rjU",ar:0.5625,title:"جزء من الشرح — الدرس الأول",desc:"مقطع من الشرح — مونتاج بسيط.",cat:"مونتاج"},
+ {type:"design",title:"صورة مصغرة — البكالوريا تاريخ وطني",desc:"صورة مصغرة ليوتيوب بعنوان كبير وألوان دافئة.",cat:"جرافيك",img:"d8.jpg"},
+ {type:"design",title:"صورة مصغرة — تكملة الدرس الأول",desc:"صورة مصغرة بخط عريض على خلفية تاريخية.",cat:"جرافيك",img:"d9.jpg"},
+ {type:"design",title:"صورة مصغرة — بناء الدولة المصرية",desc:"صورة مصغرة بألوان قوية وعنوان يلفت العين.",cat:"جرافيك",img:"d10.jpg"},
+ {type:"design",title:"بوستر دعائي — مستر حماده السعدني",desc:"بوستر دعائي لاستمرار الحجز بطابع ذهبي.",cat:"جرافيك",img:"d3.jpg"},
+ {type:"design",title:"بوستر دعائي — تفتكرو هنعمل ايه؟",desc:"بوستر درامي بخط عريض وإضاءة دافئة.",cat:"جرافيك",img:"d5.jpg"},
+ {type:"design",title:"بوستر دعائي — جاهزين نلجاي؟",desc:"بوستر لمدرس إنجليزي بإضاءة نيون زرقاء.",cat:"جرافيك",img:"d4.jpg"},
+ {type:"design",title:"بوستر حجز — معتز الهيتي",desc:"بوستر استمرار حجز بطابع أزرق سينمائي.",cat:"جرافيك",img:"d6.jpg"},
+ {type:"design",title:"تصميم لوجو — حماده السعدني",desc:"لوجو بخط عربي عصري وحروف سميكة.",cat:"جرافيك",img:"d2.jpg"},
+ {type:"design",title:"تصميم لوجو — محمود حمدان",desc:"لوجو بخط عربي انسيابي بشكل فني.",cat:"جرافيك",img:"d1.jpg"},
+];
+const ICON={
+ telegram:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.4 18.9 20c-.2 1-.9 1.2-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-4.9 9-8.1c.4-.4-.1-.6-.6-.2L6.5 13.4 1.6 11.9c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.4z"/></svg>',
+ whatsapp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>',
+ instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.8.1-.9 0-1.4.2-1.7.3-.4.2-.7.3-1 .6-.3.3-.5.6-.6 1-.1.3-.3.8-.3 1.7-.1 1.3-.1 1.7-.1 4.3s0 3 .1 4.3c0 .9.2 1.4.3 1.7.2.4.3.7.6 1 .3.3.6.5 1 .6.3.1.8.3 1.7.3 1.3.1 1.7.1 4.8.1s3.5 0 4.8-.1c.9 0 1.4-.2 1.7-.3.4-.2.7-.3 1-.6.3-.3.5-.6.6-1 .1-.3.3-.8.3-1.7.1-1.3.1-1.7.1-4.3s0-3-.1-4.3c0-.9-.2-1.4-.3-1.7-.2-.4-.3-.7-.6-1-.3-.3-.6-.5-1-.6-.3-.1-.8-.3-1.7-.3-1.3-.1-1.7-.1-4.8-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.3-8.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg>',
+ youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg>',
+ email:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2 8-5.2H4l8 5.2zM4 18h16V9l-8 5.2L4 9v9z"/></svg>',
+};
+const L=document.getElementById('links');let n=0;
+LINKS.filter(l=>l.url).forEach(l=>{const a=document.createElement('a');a.className='btn '+(n++?'g':'p');a.href=l.k==='email'?'mailto:'+l.url:l.url;a.target='_blank';a.rel='noopener';a.innerHTML=`${ICON[l.k]||''}<span>${l.label}</span>`;L.appendChild(a)});
+if(!L.children.length)L.innerHTML='<span class="sub">قريباً</span>';
+const grid=document.getElementById('grid'),lb=document.getElementById('lb'),lbc=document.getElementById('lbc');
+function render(f){grid.innerHTML=WORKS.length?'':'<p class="sub">الأعمال الجديدة قريباً.</p>';WORKS.filter(w=>!w.hidden&&(f==='all'||w.type===f)).forEach((w,i)=>{
+ const c=document.createElement('div');c.className='card rv';c.style.transitionDelay=i*60+'ms';
+ const th=w.img||w.poster||(w.yt?`https://i.ytimg.com/vi/${w.yt}/maxresdefault.jpg`:'');
+ const vf=w.type==='video'&&w.ar&&w.ar<1;
+ if(w.type==='video')c.classList.add('v');
+ c.innerHTML=`<div class="th">`+(th&&w.type==='video'?`<img class="bg" src="${th}" alt="" loading="lazy">`:'')+(th?(vf?`<div class="fg"><img src="${th}" alt="${w.title}" loading="lazy"></div>`:`<img src="${th}" alt="${w.title}" loading="lazy">`):`<div class="ph">${w.type==='video'?'▶':'✦'}</div>`)+(w.type==='video'?'<div class="play"></div>':'')+`</div><div class="info"><b>${w.title}</b>`+(w.desc?`<p>${w.desc}</p>`:'')+`<small>${w.cat}</small></div>`;
+ c.onclick=()=>{lbc.innerHTML=w.mp4?`<video src="${w.mp4}" poster="${w.poster||''}" controls playsinline preload="none"></video>`:w.type==='video'&&w.yt?`<div class="yt" style="--arw:${w.ar||1.7778}"><iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`:(w.img?`<img src="${w.img}">`:'<div class="ph" style="aspect-ratio:16/9;border-radius:14px">قريباً</div>');lbc.insertAdjacentHTML('beforeend',`<div class="cap"><b>${w.title}</b>${w.desc?`<p>${w.desc}</p>`:''}</div>`);lb.classList.add('on')};
+ grid.appendChild(c);io.observe(c)})}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on')){lb.classList.remove('on');lbc.innerHTML=''}});
+lb.onclick=e=>{if(e.target!==lbc&&!lbc.contains(e.target)||e.target.className==='x'){lb.classList.remove('on');lbc.innerHTML=''}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);const b=e.target.querySelector('[data-n]');if(b){let n=+b.dataset.n,v=0;const t=setInterval(()=>{v+=Math.ceil(n/40);if(v>=n){v=n;clearInterval(t)}b.textContent=v+b.dataset.s},35)}}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.f)});
+render('all');
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('bar').style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%'});
+addEventListener('pointermove',e=>{const g=document.getElementById('glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+</script>
+</body>
+</html>
